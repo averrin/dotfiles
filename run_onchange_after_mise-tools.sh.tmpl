@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# mise-config-hash: {{ include "private_dot_config/mise/config.toml" | sha256sum }}
+# am-build-nav-hash: {{ include "dot_local/bin/executable_am-build-nav" | sha256sum }}
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+
+if command -v mise >/dev/null 2>&1; then
+  mise install
+fi
+
+if [[ -x "$HOME/.local/bin/am-build-nav" ]]; then
+  "$HOME/.local/bin/am-build-nav" || true
+fi

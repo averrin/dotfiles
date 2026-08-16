@@ -1,0 +1,13 @@
+[tools]
+claude = "latest"
+codex = "latest"
+gh = "latest"
+go = "1.26.5"
+node = "26.7.0"
+rust = "latest"
+
+# Agent Manager: install stock releases for bootstrap; replace binary with the
+# nav fork via `~/.local/bin/am-build-nav` (run_onchange) until the GitHub fork
+# publishes release assets. After `gh auth login` + fork push, switch to:
+#   "github:averrin/agent-manager" = "v0.29.1-nav"
+"github:YoanWai/agent-manager" = "0.29.1"

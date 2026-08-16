@@ -1,0 +1,7 @@
+{{ if eq .chezmoi.os "linux" -}}
+[[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
+{{- else if eq .chezmoi.os "darwin" -}}
+# Homebrew on Apple Silicon / Intel
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+[[ -x /usr/local/bin/brew ]] && eval "$(/usr/local/bin/brew shellenv)"
+{{- end }}

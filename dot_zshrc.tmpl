@@ -1,0 +1,56 @@
+# Portable zsh — Omarchy-friendly on Linux, Homebrew-friendly on macOS.
+{{ if eq .chezmoi.os "linux" -}}
+[[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
+[[ -r /usr/share/omarchy/default/bash/envs ]] && source /usr/share/omarchy/default/bash/envs
+{{- end }}
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+DISABLE_AUTO_UPDATE="true"
+DISABLE_MAGIC_FUNCTIONS="true"
+COMPLETION_WAITING_DOTS="true"
+plugins=(git colored-man-pages command-not-found)
+[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=1000000
+SAVEHIST=1000000
+setopt append_history share_history hist_ignore_all_dups hist_reduce_blanks
+
+bindkey -v
+KEYTIMEOUT=1
+
+{{ if eq .chezmoi.os "darwin" -}}
+_brew_prefix="$(command -v brew >/dev/null && brew --prefix 2>/dev/null)"
+_zsh_share="${_brew_prefix:+$_brew_prefix/share}"
+{{- else -}}
+_zsh_share="/usr/share/zsh"
+{{- end }}
+
+[[ -r "$_zsh_share/zsh-history-substring-search/zsh-history-substring-search.zsh" ]] && \
+  source "$_zsh_share/zsh-history-substring-search/zsh-history-substring-search.zsh"
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+bindkey -M vicmd 'k' history-substring-search-up
+bindkey -M vicmd 'j' history-substring-search-down
+
+(( $+commands[fzf] )) && source <(fzf --zsh)
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+
+[[ -r "$_zsh_share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
+  source "$_zsh_share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[[ -r "$_zsh_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
+  source "$_zsh_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+{{ if eq .chezmoi.os "linux" -}}
+[[ -r /usr/share/omarchy/default/bash/aliases ]] && source /usr/share/omarchy/default/bash/aliases
+alias update='sudo pacman -Syu'
+{{- else -}}
+alias update='brew update && brew upgrade'
+{{- end }}
+
+alias ll='ls -l'
+export EDITOR="${EDITOR:-nvim}"
+export PATH="$HOME/.local/bin:$PATH"

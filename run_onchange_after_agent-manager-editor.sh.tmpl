@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Ensure agent-manager personal keys without clobbering stock [tools.*] blocks.
+set -euo pipefail
+
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}/agent-manager/config.toml"
+mkdir -p "$(dirname "$cfg")"
+
+if [[ ! -f "$cfg" ]]; then
+  printf '%s\n' 'poll_interval = "2s"' 'editor = "cursor -n"' >"$cfg"
+  exit 0
+fi
+
+if grep -qE '^[[:space:]]*editor[[:space:]]*=' "$cfg"; then
+  tmp="$(mktemp)"
+  sed -E 's/^[[:space:]]*editor[[:space:]]*=.*/editor = "cursor -n"/' "$cfg" >"$tmp"
+  mv "$tmp" "$cfg"
+else
+  printf '\neditor = "cursor -n"\n' >>"$cfg"
+fi
