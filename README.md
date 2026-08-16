@@ -19,12 +19,15 @@ Source directory: `~/.local/share/chezmoi`
 
 ## Bootstrap (new machine)
 
-1. Install chezmoi: https://www.chezmoi.io/install/
-2. `chezmoi init <git-remote-url>` then `chezmoi apply`
-3. Install mise, then `mise install`
-4. Clone / pull the agent-manager fork to `~/Projects/agent-manager` and run `am-build-nav`
-5. **macOS:** Homebrew packages — `tmux`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `zsh-history-substring-search`, `fzf`, `zoxide`, `starship`, `neovim`, `ghostty`, Oh My Zsh; LazyVim (or copy nvim base once)
-6. **Linux (Omarchy):** `omarchy theme set carbonfox` and `omarchy-default-terminal ghostty`
+Repos are private — use SSH (or a credential helper). One-liner:
+
+```bash
+git clone --depth 1 git@github.com:averrin/dotfiles.git /tmp/averrin-dotfiles && bash /tmp/averrin-dotfiles/bootstrap.sh
+```
+
+That installs Homebrew tools (macOS), Oh My Zsh, LazyVim base if missing, applies chezmoi, runs `mise install`, clones `averrin/agent-manager@nav`, and builds `0.29.1-nav`.
+
+Re-run anytime; it is idempotent. On Omarchy afterwards (if needed): `omarchy-install-terminal ghostty` and `omarchy theme set carbonfox`.
 
 ## Agent Manager fork
 
